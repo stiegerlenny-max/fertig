@@ -236,18 +236,9 @@ public class ClickGui extends Screen {
         super.render(g, mouseX, mouseY, delta);
         long time = System.currentTimeMillis();
         double fade = Math.min(1.0, (time - opened) / 250.0);
-        g.fill(0, 0, this.width, this.height, ((int) (0x50 * fade)) << 24);
+        g.fill(0, 0, this.width, this.height, ((int) (0x80 * fade)) << 24);
         Category[] cats = Category.values();
-        for (int i = 0; i < 40; i++) {
-            double tt = time / 1000.0;
-            int px = (int) (((i * 97.3) % this.width + Math.sin(tt * 0.4 + i) * 18 + this.width) % this.width);
-            int py = (int) (((i * 53.7 + tt * (6 + (i % 5) * 3)) % this.height));
-            int sz = 1 + i % 2;
-            g.fill(px, py, px + sz, py + sz, alpha(cats[i % cats.length].color, (int) (0x70 * fade)));
-        }
-        for (int x = 0; x < this.width; x += 4) {
-            g.fill(x, 0, x + 4, 2, rainbow(x / (double) this.width + time / 6000.0));
-        }
+        g.fill(0, 0, this.width, 2, ACCENT);
         // Groessen-Leiste
         g.fill(6, 6, 20, 20, 0xD0161A24);
         g.drawString(this.font, "-", 11, 10, 0xFFE6E9F0, false);

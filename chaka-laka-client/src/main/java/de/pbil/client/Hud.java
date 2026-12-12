@@ -14,9 +14,14 @@ final class Hud {
     }
 
     static void line(GuiGraphics g, String text, int color) {
-        maxW = Math.max(maxW, Minecraft.getInstance().font.width(text) + 4);
-        g.drawString(Minecraft.getInstance().font, text, 4, y, Draw.cc(color), true);
-        y += 10;
+        var font = Minecraft.getInstance().font;
+        int w = font.width(text);
+        maxW = Math.max(maxW, w + 4);
+        // Cleaner Look: dunkle Leiste mit farbigem Streifen links
+        g.fill(2, y - 1, 8 + w, y + 10, 0x99101319);
+        g.fill(2, y - 1, 4, y + 10, Draw.cc(color));
+        g.drawString(font, text, 7, y, 0xFFE8EBF2, false);
+        y += 12;
     }
 
     /** Reserviert einen Block der Hoehe h und gibt dessen obere Kante zurueck. */
